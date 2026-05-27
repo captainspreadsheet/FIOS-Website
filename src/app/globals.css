@@ -1,191 +1,212 @@
 @import "tailwindcss";
 
-:root {
-  --background: #efeeea;
-  --foreground: #361f1c;
-  --brand-cream: #efeeea;
-  --brand-blush: #e6c4bc;
-  --brand-gold: #d4ca92;
-  --brand-deep: #511c19;
-  --brand-olive: #867c4a;
-  --brand-ink: #361f1c;
-  --border-subtle: rgba(54, 31, 28, 0.08);
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --container-max: 1200px;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-brand-cream: var(--brand-cream);
-  --color-brand-blush: var(--brand-blush);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-deep: var(--brand-deep);
-  --color-brand-olive: var(--brand-olive);
-  --color-brand-ink: var(--brand-ink);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  line-height: 1.55;
-  font-weight: 400;
-}
+@layer base {
+  :root {
+    --cream: #efeeea;
+    --blush: #e6c4bc;
+    --khaki: #d4ca92;
+    --primary: #511c19;
+    --primary-dark: #361f1c;
+    --olive: #867c4a;
+    --khaki: #d4ca92;
+    
+    --burgundy: var(--primary);
+    --near-black: var(--primary-dark);
+    --white: #ffffff;
+    --light-grey: #999999;
+    --dark-burgundy: #3a1412;
+    --muted-red: #cc4444;
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-serif), Georgia, "Times New Roman", Times, serif;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-
-p {
-  color: color-mix(in srgb, var(--brand-ink) 88%, transparent);
-}
-
-button,
-input,
-textarea {
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-}
-
-*:focus-visible {
-  outline: 2px solid var(--brand-deep);
-  outline-offset: 2px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Film grain texture to keep the digital interface tactile. */
-.film-grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(54, 31, 28, 0.25) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-  opacity: 0.03;
-}
-
-.kicker {
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--brand-ink) 72%, transparent);
-}
-
-.editorial-display {
-  font-family: var(--font-serif), Georgia, "Times New Roman", Times, serif;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-  line-height: 1.08;
-}
-
-.utility-mono {
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-weight: 500;
-}
-
-.section-shell {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: clamp(3.2rem, 6vw, 5.5rem);
-  padding-bottom: clamp(3.2rem, 6vw, 5.5rem);
-}
-
-.image-reveal {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-}
-
-.image-reveal > * {
-  animation: imageUnroll 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transform-origin: top;
-}
-
-.line-reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  animation: lineReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--line-delay, 0ms);
-}
-
-.marquee {
-  display: flex;
-  gap: 2.25rem;
-  white-space: nowrap;
-  animation: marquee 26s linear infinite;
-}
-
-@keyframes imageUnroll {
-  from {
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(8px);
+    --radius: 0.625rem;
   }
-  to {
-    clip-path: inset(0 0 0 0);
-    transform: translateY(0);
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--cream);
+    color: var(--near-black);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--burgundy);
+    color: var(--cream);
   }
 }
 
-@keyframes lineReveal {
-  to {
+@layer utilities {
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .animate-on-scroll.visible {
     opacity: 1;
     transform: translateY(0);
   }
-}
 
-.pill-button {
-  height: 48px;
-  border-radius: 999px;
-  padding-inline: 1.5rem;
-  background: var(--brand-deep);
-  color: var(--brand-cream);
-  border: 1px solid transparent;
-  transition: background-color 240ms ease;
-}
+  .animate-slide-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
 
-.pill-button:hover {
-  background: var(--brand-ink);
-}
-
-@keyframes marquee {
-  from {
+  .animate-slide-left.visible {
+    opacity: 1;
     transform: translateX(0);
   }
-  to {
-    transform: translateX(-50%);
+
+  .animate-slide-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .animate-slide-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .animate-scale-up {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .animate-scale-up.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes heroFadeUpSmall {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .hero-name {
+    animation: heroFadeUp 0.8s ease-out 0.2s both;
+  }
+
+  .hero-subtitle {
+    animation: heroFadeUpSmall 0.8s ease-out 0.4s both;
+  }
+
+  .hero-tagline {
+    animation: heroFadeIn 0.8s ease-out 0.7s both;
+  }
+
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-track {
+    animation: marqueeScroll 30s linear infinite;
+  }
+
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+  }
+
+  .shake {
+    animation: shake 0.4s ease-in-out;
+  }
+
+  .stagger-1 { transition-delay: 0.15s; }
+  .stagger-2 { transition-delay: 0.30s; }
+  .stagger-3 { transition-delay: 0.45s; }
+  .stagger-4 { transition-delay: 0.60s; }
+  .stagger-5 { transition-delay: 0.20s; }
+  .stagger-6 { transition-delay: 0.40s; }
+
+  .hero-name-mobile {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .hero-name-desktop {
+      display: none;
+    }
+    .hero-name-mobile {
+      display: block;
+    }
+  }
+}
+
+@layer components {
+  .arch-card {
+    border-radius: 50% 50% 24px 24px / 30% 30% 24px 24px;
+    background-color: var(--burgundy);
+    position: relative;
+    padding-top: 80px;
+    padding-bottom: 32px;
+  }
+
+  .arch-image {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid var(--cream);
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image-reveal > *,
-  .line-reveal,
-  .marquee {
+  .animate-on-scroll,
+  .animate-slide-left,
+  .animate-slide-right,
+  .animate-scale-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-name,
+  .hero-subtitle,
+  .hero-tagline {
     animation: none !important;
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
