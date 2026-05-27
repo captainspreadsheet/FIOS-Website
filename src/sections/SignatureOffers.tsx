@@ -60,7 +60,7 @@ export default function SignatureOffers() {
             lineHeight: 1.0,
             letterSpacing: '-1px',
             margin: 0,
-            marginBottom: 100,
+            marginBottom: 40,
           }}
         >
           Services
