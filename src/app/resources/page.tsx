@@ -273,7 +273,7 @@ export default function ResourcesPage() {
                 <a
                   href={p.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   style={cardCTA}
                 >
                   {p.cta}

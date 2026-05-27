@@ -7,6 +7,10 @@ import Script from 'next/script';
 export const metadata: Metadata = {
   title: 'Figure It Out with Fia',
   description: 'Thinking. Communication. Creative Direction.',
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export default function RootLayout({

@@ -67,11 +67,14 @@ export default function SoundLikeYou() {
             {cards.map((card, index) => (
               <div
                 key={index}
-                className="animate-on-scroll flex-1"
+                className={`animate-on-scroll flex-1 ${
+                  index < cards.length - 1
+                    ? 'border-b lg:border-b-0 lg:border-r'
+                    : ''
+                }`}
                 style={{
                   padding: 'clamp(24px, 3vw, 40px)',
-                  borderRight: index < cards.length - 1 ? '1px solid var(--burgundy)' : 'none',
-                  borderBottom: 'none',
+                  borderColor: 'var(--burgundy)',
                   transitionDelay: `${0.3 + index * 0.2}s`,
                 }}
               >

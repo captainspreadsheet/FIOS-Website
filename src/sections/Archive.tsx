@@ -47,7 +47,7 @@ export default function Archive({ limit }: { limit?: number }) {
 
         <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 0 }}>
           {displayPosts.map((post, index) => (
-            <a key={index} href={post.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', borderBottom: '1px solid var(--burgundy)', padding: '32px 24px 32px 0' }}>
+            <a key={index} href={post.link} target="_blank" rel="noopener" style={{ textDecoration: 'none', borderBottom: '1px solid var(--burgundy)', padding: '32px 24px 32px 0' }}>
               <p style={{ fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--burgundy)', margin: '0 0 12px', opacity: 0.6 }}>{post.date}</p>
               <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(20px, 2vw, 26px)', color: 'var(--burgundy)', margin: '0 0 12px', lineHeight: 1.2 }}>{decodeHTML(post.title)}</h3>
               <p style={{ fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: 15, color: 'var(--burgundy)', lineHeight: 1.6, margin: 0, opacity: 0.7 }}>{decodeHTML(post.cleanDescription)}</p>

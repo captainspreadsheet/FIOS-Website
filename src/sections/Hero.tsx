@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full flex items-end"
+      className="relative w-full flex items-end overflow-hidden"
       style={{ height: '100vh', minHeight: 500 }}
     >
       <div className="absolute inset-0 z-0">
@@ -27,6 +27,7 @@ export default function Hero() {
         className="relative z-10 w-full flex flex-col items-start"
         style={{ padding: '0 40px 80px', maxWidth: 1440, margin: '0 auto' }}
       >
+        {/* Desktop */}
         <h1
           className="hero-name hidden md:block"
           style={{
@@ -44,12 +45,13 @@ export default function Hero() {
           FIA HOUSTON-HAMILTON
         </h1>
 
+        {/* Mobile */}
         <h1
           className="hero-name md:hidden"
           style={{
             fontFamily: "'Montserrat', sans-serif",
             fontWeight: 900,
-            fontSize: 'clamp(48px, 18vw, 90px)',
+            fontSize: 'clamp(32px, 10vw, 90px)',
             color: 'var(--white)',
             lineHeight: 1.0,
             letterSpacing: '-1px',
