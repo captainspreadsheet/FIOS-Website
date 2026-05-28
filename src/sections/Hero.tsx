@@ -58,13 +58,14 @@ export default function Hero() {
     >
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0">
-          <Image
-            src="/images/heroposter.jpg"
-            alt="Fia Houston-Hamilton"
-            fill
-            className="object-cover"
-            priority
-          />
+        <Image
+  src="/images/heroposter.webp"
+  alt="Fia Houston-Hamilton"
+  fill
+  className="object-cover"
+  priority
+  sizes="100vw"
+/>
         </div>
 
         <video
@@ -73,7 +74,7 @@ export default function Hero() {
           muted
           loop
           playsInline
-          poster="/images/heroposter.jpg"
+          poster="/images/heroposter.webp"
           preload="none"
           className="absolute inset-0 w-full h-full object-cover"
         />
