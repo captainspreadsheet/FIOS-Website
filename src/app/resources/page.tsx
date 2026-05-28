@@ -181,7 +181,7 @@ const products = [
     desc: 'Stop generating. Start directing. One image becomes a complete campaign without skipping the entire creative process.',
     cta: 'Get Beta Access →',
     href: 'https://create.fiahoustonhamilton.com/products/pocket-dop-page',
-    img: '/images/resources-pocketdop.png',
+    img: '/images/resources-pocketdop.webp',
     alt: 'Pocket DoP - Director of Photography GPT',
   },
   {
@@ -193,7 +193,7 @@ const products = [
     desc: "Five emails. Go from 'this could be anyone's' to content that's unmistakably you. Build the thinking behind the work, not just the workflow.",
     cta: 'Start the Course →',
     href: 'https://create.fiahoustonhamilton.com/see-think-make',
-    img: '/images/resources-seethinkmake.png',
+    img: '/images/resources-seethinkmake.webp',
     alt: 'See. Think. Make. - Email Course',
   },
   {
@@ -205,7 +205,7 @@ const products = [
     desc: 'You have good taste. Now learn how to use it. Find out why your AI visuals feel flat and the one thing that fixes it.',
     cta: 'Get the Guide →',
     href: 'https://create.fiahoustonhamilton.com/cinematic-ai-guide',
-    img: '/images/portfolio/actionfia1.png',
+    img: '/images/portfolio/actionfia1.webp',
     alt: 'Cinematic AI Guide',
   },
   {
@@ -217,7 +217,7 @@ const products = [
     desc: 'Exactly how I clone myself with just one photo. Quick-start guide to building your AI twin in exchange for 30 seconds of your time.',
     cta: 'Get the Guide →',
     href: 'https://create.fiahoustonhamilton.com/clone-yourself',
-    img: '/images/resources-clone-yourself.png',
+    img: '/images/resources-clone-yourself.webp',
     alt: 'Clone Yourself - AI Twin Guide',
   },
 ];

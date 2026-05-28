@@ -143,7 +143,7 @@ export default function SelectedWorkPage() {
           <div className="lg:w-[50%] animate-slide-right stagger-1">
             <div style={mediaWrapPortrait}>
               <img
-                src="/images/portfolio/HaircareBrief-9.png"
+                src="/images/portfolio/HaircareBrief-9.webp"
                 alt="FIOS Hair Ritual brief"
                 style={mediaImg}
               />
@@ -157,7 +157,7 @@ export default function SelectedWorkPage() {
         >
           <div className="lg:w-[50%] animate-scale-up">
             <img
-              src="/images/portfolio/FIOSHairOil9Grid.png"
+              src="/images/portfolio/FIOSHairOil9Grid.webp"
               alt="FIOS Hair Ritual campaign"
               style={{ ...mediaImg, height: 'auto' }}
             />
@@ -195,7 +195,7 @@ export default function SelectedWorkPage() {
         >
           <div className="lg:w-[55%] animate-slide-right">
             <img
-              src="/images/portfolio/clinicare9grid.png"
+              src="/images/portfolio/clinicare9grid.webp"
               alt="Clinicare Cinematic UGC"
               style={{ ...mediaImg, height: 'auto' }}
             />
@@ -246,7 +246,7 @@ export default function SelectedWorkPage() {
           >
             <div className="animate-slide-left" style={flexImgWrap}>
               <img
-                src="/images/portfolio/actionfia1.png"
+                src="/images/portfolio/actionfia1.webp"
                 alt="Figure It Out"
                 style={mediaImg}
               />
@@ -254,7 +254,7 @@ export default function SelectedWorkPage() {
 
             <div className="animate-slide-left stagger-1" style={flexImgWrap}>
               <img
-                src="/images/portfolio/actionfia2.png"
+                src="/images/portfolio/actionfia2.webp"
                 alt="Figure It Out"
                 style={mediaImg}
               />
@@ -287,7 +287,7 @@ export default function SelectedWorkPage() {
 
             <div className="animate-scale-up stagger-2" style={{ marginTop: 32 }}>
               <img
-                src="/images/portfolio/fiowide.png"
+                src="/images/portfolio/fiowide.webp"
                 alt="Figure It Out Wide"
                 style={mediaImg}
               />
@@ -299,7 +299,7 @@ export default function SelectedWorkPage() {
         <div className="animate-on-scroll stagger-3" style={{ marginTop: 24 }}>
           <div style={mediaWrap169}>
             <video autoPlay muted loop playsInline style={mediaVid}>
-              <source src="/images/portfolio/fiovideo.mov" type="video/mp4" />
+              <source src="/images/portfolio/fiovideo.mp4" type="video/mp4" />
             </video>
           </div>
         </div>

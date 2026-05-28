@@ -220,7 +220,7 @@ export default function ServicesPage() {
                 </div>
                 <div className="animate-slide-right stagger-1" style={eyePhotoCol}>
                   <img
-                    src="/images/services-theeyepage.png"
+                    src="/images/services-theeyepage.webp"
                     alt="The Eye - Brand Audit"
                     style={eyePhotoStyle}
                   />

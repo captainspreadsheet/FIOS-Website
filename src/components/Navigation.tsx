@@ -90,6 +90,9 @@ export default function Navigation() {
           <img 
   src={isTransparent ? '/logo-blush.svg' : '/logo.svg'} 
   alt="Fia Houston-Hamilton" 
+  fetchPriority="high"
+  width={40}
+  height={40}
   style={{ height: 40 }} 
 />
           </Link>

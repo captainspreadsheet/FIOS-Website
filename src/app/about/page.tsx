@@ -112,7 +112,7 @@ export default function AboutPage() {
           className="w-full lg:w-auto lg:flex-shrink-0"
           style={{ animation: 'heroFadeIn 1s ease-out 0.5s both', maxWidth: 420 }}
         >
-          <img src="/images/aboutme.png" alt="Fia Houston-Hamilton" style={photoStyle} />
+          <img src="/images/aboutme.webp" alt="Fia Houston-Hamilton" style={photoStyle} />
         </div>
       </div>
     </div>

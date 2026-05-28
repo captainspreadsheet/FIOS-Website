@@ -18,7 +18,7 @@ const btnStyle: React.CSSProperties = {
 
 const services = [
   {
-    image: '/images/service-eye.png',
+    image: '/images/service-eye.webp',
     title: 'THE EYE',
     description: "One sharp outside perspective on what's working, what isn't, and what to do next.",
     price: 'Free',
@@ -26,7 +26,7 @@ const services = [
     link: 'https://create.fiahoustonhamilton.com/the-eye-audit',
   },
   {
-    image: '/images/service-thelook.png',
+    image: '/images/service-thelook.webp',
     title: 'THE LOOK',
     description: 'Creative direction, brand worldbuilding, and launch systems for founders building distinctive brands.',
     price: 'Priced on request',
@@ -34,7 +34,7 @@ const services = [
     link: '/selectedwork',
   },
   {
-    image: '/images/service-1.png',
+    image: '/images/service-1.webp',
     title: 'Creative OS',
     description: 'Workflow diagnostics, creative systems, and custom AI infrastructure built around how you actually work.',
     price: 'Limited Availability',
