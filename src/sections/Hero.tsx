@@ -6,15 +6,17 @@ export default function Hero() {
       style={{ height: '100vh', minHeight: 500 }}
     >
       <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover"
-        >
-          <source src="/HeroVideo.mp4" type="video/mp4" />
-        </video>
+      <video
+  autoPlay
+  muted
+  loop
+  playsInline
+  poster="/images/heroposter.jpg"
+  preload="metadata"
+  className="w-full h-full object-cover"
+>
+  <source src="/HeroVideo.mp4" type="video/mp4" />
+</video>
         <div
           className="absolute inset-0"
           style={{
