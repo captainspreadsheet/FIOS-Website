@@ -51,7 +51,7 @@ export default function SignatureOffers() {
         style={{ maxWidth: 1440, padding: 'clamp(20px, 3vw, 40px) 40px clamp(60px, 8vw, 100px)' }}
       >
         <h2
-          className="animate-on-scroll"
+          className="animate-on-scroll mb-10 md:mb-36"
           style={{
             fontFamily: 'var(--font-display)',
             fontWeight: 400,
@@ -59,8 +59,9 @@ export default function SignatureOffers() {
             color: 'var(--burgundy)',
             lineHeight: 1.0,
             letterSpacing: '-1px',
-            margin: 0,
-            marginBottom: 40,
+            marginTop: 0,
+            marginLeft: 0,
+            marginRight: 0,
           }}
         >
           Services
