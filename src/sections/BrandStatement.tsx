@@ -24,6 +24,7 @@ export default function BrandStatement() {
             lineHeight: 1.1,
             letterSpacing: '-0.5px',
             margin: 0,
+            textAlign: 'center',
             width: '100%',
           }}
         >
