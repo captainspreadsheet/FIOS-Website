@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 
-const inquiryOptions = ['The Eye', 'The Look', 'Creative OS', 'World Built', 'Other'];
+const inquiryOptions = ['Done-for-you', 'Done-with-you', 'Other'];
 
 export default function Contact() {
   const [formState, setFormState] = useState<'idle' | 'success'>('idle');

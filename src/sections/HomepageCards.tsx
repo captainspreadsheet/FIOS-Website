@@ -1,6 +1,6 @@
-'use client';
+import Image from 'next/image';
 
-const btnStyle: React.CSSProperties = {
+const buttonStyle: React.CSSProperties = {
   marginTop: 20,
   backgroundColor: 'var(--blush)',
   color: 'var(--burgundy)',
@@ -16,61 +16,44 @@ const btnStyle: React.CSSProperties = {
   display: 'inline-block',
 };
 
-const services = [
+const cards = [
   {
     image: '/images/service-eye.webp',
-    title: 'THE EYE',
-    description: "One sharp outside perspective on what's working, what isn't, and what to do next.",
-    price: 'Free',
-    button: 'BOOK HERE',
-    link: 'https://create.fiahoustonhamilton.com/the-eye-audit',
+    heading: 'Clone Yourself',
+    question: 'Want AI images that actually look like you?',
+    button: 'Get the free guide',
+    href: 'https://create.fiahoustonhamilton.com/clone-yourself',
   },
   {
     image: '/images/service-thelook.webp',
-    title: 'THE LOOK',
-    description: 'Creative direction, brand worldbuilding, and launch systems for founders building distinctive brands.',
-    price: 'Priced on request',
-    button: 'Explore The Look',
-    link: '/selectedwork',
+    heading: 'See Think Make',
+    question: "Want to stop depending on other people's prompts?",
+    button: 'Start the series',
+    href: 'https://create.fiahoustonhamilton.com/see-think-make',
   },
   {
     image: '/images/service-1.webp',
-    title: 'Creative OS',
-    description: 'Workflow diagnostics, creative systems, and custom AI infrastructure built around how you actually work.',
-    price: 'Limited Availability',
-    button: 'VIEW SERVICES',
-    link: '/services',
+    heading: 'Work with me',
+    question: 'Want it built for you, or built with you?',
+    button: 'Enquire',
+    href: '/contact',
   },
 ];
 
-export default function SignatureOffers() {
+export default function HomepageCards() {
   return (
-    <section id="services" style={{ backgroundColor: 'var(--cream)' }}>
+    <section id="cards" style={{ backgroundColor: 'var(--cream)' }}>
       <div
         className="mx-auto"
-        style={{ maxWidth: 1440, padding: 'clamp(20px, 3vw, 40px) 40px clamp(60px, 8vw, 100px)' }}
+        style={{
+          maxWidth: 1440,
+          padding: 'clamp(100px, 12vw, 160px) 40px clamp(60px, 8vw, 100px)',
+        }}
       >
-        <h2
-          className="animate-on-scroll mb-10 md:mb-36"
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontWeight: 400,
-            fontSize: 'clamp(48px, 7vw, 80px)',
-            color: 'var(--burgundy)',
-            lineHeight: 1.0,
-            letterSpacing: '-1px',
-            marginTop: 0,
-            marginLeft: 0,
-            marginRight: 0,
-          }}
-        >
-          Services
-        </h2>
-
         <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 24 }}>
-          {services.map((service, index) => (
-            <div
-              key={index}
+          {cards.map((card, index) => (
+            <article
+              key={card.heading}
               className="flex flex-col items-center animate-scale-up pt-16 md:pt-0"
               style={{ transitionDelay: `${index * 0.15}s` }}
             >
@@ -84,9 +67,11 @@ export default function SignatureOffers() {
                   paddingBottom: 32,
                 }}
               >
-                <img
-                  src={service.image}
-                  alt={service.title}
+                <Image
+                  src={card.image}
+                  alt=""
+                  width={130}
+                  height={130}
                   className="arch-image"
                   style={{
                     position: 'absolute',
@@ -101,7 +86,8 @@ export default function SignatureOffers() {
                     objectFit: 'cover',
                   }}
                 />
-                <p
+
+                <h2
                   style={{
                     fontFamily: 'var(--font-body)',
                     fontWeight: 700,
@@ -109,11 +95,12 @@ export default function SignatureOffers() {
                     letterSpacing: '2px',
                     textTransform: 'uppercase',
                     color: 'var(--cream)',
-                    marginTop: 20,
+                    margin: '20px 0 0',
                   }}
                 >
-                  {service.title}
-                </p>
+                  {card.heading}
+                </h2>
+
                 <p
                   style={{
                     fontFamily: 'var(--font-body)',
@@ -121,34 +108,23 @@ export default function SignatureOffers() {
                     fontSize: 16,
                     color: 'var(--cream)',
                     lineHeight: 1.6,
-                    marginTop: 12,
+                    margin: '12px 0 0',
                   }}
                 >
-                  {service.description}
-                </p>
-                <p
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    fontWeight: 700,
-                    fontSize: 16,
-                    color: 'var(--khaki)',
-                    marginTop: 16,
-                  }}
-                >
-                  {service.price}
+                  {card.question}
                 </p>
               </div>
 
               <a
-                href={service.link}
-                target={service.link.startsWith('http') ? '_blank' : undefined}
-                rel={service.link.startsWith('http') ? 'noopener' : undefined}
+                href={card.href}
+                target={card.href.startsWith('http') ? '_blank' : undefined}
+                rel={card.href.startsWith('http') ? 'noopener' : undefined}
                 className="transition-all duration-300 hover:scale-[1.02]"
-                style={btnStyle}
+                style={buttonStyle}
               >
-                {service.button}
+                {card.button}
               </a>
-            </div>
+            </article>
           ))}
         </div>
       </div>

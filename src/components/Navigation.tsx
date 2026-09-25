@@ -7,22 +7,18 @@ import { usePathname } from 'next/navigation';
 const navLinks = [
   { label: 'HOME', href: '/' },
   { label: 'ABOUT', href: '/about' },
-  { label: 'SERVICES', href: '/services' },
   { label: 'SELECTED WORK', href: '/selectedwork' },
   { label: 'RESOURCES', href: '/resources' },
-  { label: 'RECONNECT', href: '/reconnect' },
-  { label: 'READ', href: '/read' },
+  { label: 'FLUENT', href: '/fluent' },
   { label: 'CONTACT', href: '/contact' },
 ];
 
-const darkPages = ['/', '/about', '/reconnect', '/blog'];
+const darkPages = ['/', '/about', '/fluent', '/blog'];
 
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
   const pathname = usePathname();
-  const isHome = pathname === '/';
   const isDarkPage = darkPages.includes(pathname);
   const isTransparent = isDarkPage && !scrolled;
 
@@ -32,35 +28,8 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    if (!isHome) return;
-
-    const handleScroll = () => {
-      const sections = ['hero', 'brand', 'sounds', 'services', 'archive', 'contact'];
-      const scrollY = window.scrollY + 80;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollY) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isHome]);
-
-  const handleLinkClick = (href: string) => {
+  const handleLinkClick = () => {
     setMenuOpen(false);
-    if (isHome && href.startsWith('#')) {
-      const el = document.querySelector(href);
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY - 64;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    }
   };
 
   const isActive = (href: string) => {
@@ -102,7 +71,7 @@ export default function Navigation() {
               <Link
                 key={link.label}
                 href={link.href}
-                onClick={() => handleLinkClick(link.href)}
+                onClick={handleLinkClick}
                 className="relative group"
                 style={{
                   fontFamily: 'var(--font-body)',
@@ -182,7 +151,7 @@ export default function Navigation() {
             <Link
               key={link.label}
               href={link.href}
-              onClick={() => handleLinkClick(link.href)}
+              onClick={handleLinkClick}
               style={{
                 fontFamily: 'var(--font-body)',
                 fontWeight: 500,

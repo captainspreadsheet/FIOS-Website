@@ -82,19 +82,35 @@ export default function AboutPage() {
           </h1>
 
           <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 0.6s both' }}>
-            I&apos;ve lived multiple lives. My career history alone looks like the opening credits to Star Wars. Over the past 15+ years, I&apos;ve worked across multiple industries collecting nuggets along the way but the most important thing you need to know about me is that I dream big.
+            I trained in performing arts. Dance and theatre. The kind of training where you&apos;re in a studio at 8am and you don&apos;t question it because this is what you signed up for.
           </p>
 
           <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 0.8s both' }}>
-            The idea comes first, we then figure out how to make it happen.
+            I soon realised my talents did not lie in dancing (unless we&apos;re in a salsa club in Miami...) so I swiftly turned my attention to singing and subsequently acting. When the theatre industry closed down during the pandemic, I had to pivot hard. Commercials, TV, Video Games. Self-tapes at midnight, auditions over zoom where you&apos;ve got thirty seconds to prove you can do the thing. One day I cloned myself for an audition, not a requirement but I thought it&apos;d get me the job. It did. From there I explored advanced filming techniques and eventually stumbled into AI.
           </p>
 
           <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 1s both' }}>
-            In my spare time I enjoy making things - I can whip up a 2 piece suit over a weekend. I enjoy cups of tea and witnessing people dare to dream.
+            June 2024, I quit my job to go full-time in acting. I&apos;d been booking work consistently for 15 years and I thought the momentum would carry. Naturally, nothing happened. Auditions dried up for the first time in my career. &quot;It&apos;s quiet right now&quot; became the refrain. If you&apos;ve been in any creative industry, you know that line.
           </p>
 
-          <p style={{ ...paraStyle, margin: 0, animation: 'heroFadeIn 0.7s ease-out 1.2s both' }}>
-            Who I actually am evolves on a regular basis and that&apos;s the way I like it.
+          <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 1.2s both' }}>
+            Whilst all this was happening, I was building an AI twin. Giving it my face, my expressions, my likeness. It worked. Too well. I started to realise the power of what AI could do and the dangers of outsourcing your thinking.
+          </p>
+
+          <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 1.4s both' }}>
+            I&apos;m not anti-AI. I use it every day. But I use it the way a director uses a camera: to execute a vision that&apos;s mine. The moment you hand over the vision, you become replaceable. In a world where anyone can generate competent work instantly, your ability to think outside of the box is most valuable. Most people create within their skillset, I like to dream big and figure out how to bring it to life.
+          </p>
+
+          <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 1.6s both' }}>
+            Despite building in the shadows, I&apos;ve been invited on trips with brands like Adobe, spoken at events worldwide and discovered the importance of embodying your talents. I&apos;ve built tools I use in my own work because I needed them and it turns out other people do too. I&apos;m based in Cornwall with my partner and a gorgeous golden retriever called Marley, working with people globally whilst spending my free time at the beach.
+          </p>
+
+          <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 1.8s both' }}>
+            Figure It Out With Fia is built on one belief: everyone should learn to figure it out for themselves. Not because I won&apos;t help. I will. But because the goal is for you to not need me. Or anyone.
+          </p>
+
+          <p style={{ ...paraStyle, margin: 0, animation: 'heroFadeIn 0.7s ease-out 2s both' }}>
+            I&apos;d rather teach you to think than give you a prompt. If that sounds like how you want to work, we should talk.
           </p>
 
           <a

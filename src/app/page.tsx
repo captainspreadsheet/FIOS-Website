@@ -3,9 +3,7 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import Hero from '@/sections/Hero';
 import BrandStatement from '@/sections/BrandStatement';
-import MarqueeBanner from '@/sections/MarqueeBanner';
-import SoundLikeYou from '@/sections/SoundLikeYou';
-import SignatureOffers from '@/sections/SignatureOffers';
+import HomepageCards from '@/sections/HomepageCards';
 import Archive from '@/sections/Archive';
 import Contact from '@/sections/Contact';
 
@@ -16,9 +14,7 @@ export default function Home() {
     <div style={{ backgroundColor: 'var(--cream)' }}>
       <Hero />
       <BrandStatement />
-      <MarqueeBanner />
-      <SoundLikeYou />
-      <SignatureOffers />
+      <HomepageCards />
       <Archive limit={3} />
       <Contact />
     </div>

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
-const inquiryOptions = ['The Eye', 'The Look', 'Creative OS', 'World Built', 'Other'];
+const inquiryOptions = ['Done-for-you', 'Done-with-you', 'Other'];
 
 const pageWrap: React.CSSProperties = {
   backgroundColor: 'var(--cream)',

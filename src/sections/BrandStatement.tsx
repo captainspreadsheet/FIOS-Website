@@ -9,44 +9,46 @@ export default function BrandStatement() {
       }}
     >
       <div
-        className="mx-auto flex flex-col lg:flex-row"
+        className="mx-auto"
         style={{
           maxWidth: 1440,
           padding: 'clamp(80px, 10vw, 120px) 24px',
-          gap: 32,
         }}
       >
-        <div className="lg:w-1/2 animate-slide-left">
-          <h2
+        <h2
+          className="animate-on-scroll"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            color: 'var(--burgundy)',
+            lineHeight: 1.1,
+            letterSpacing: '-0.5px',
+            margin: 0,
+            width: '100%',
+          }}
+        >
+          <span
+            className="hidden lg:block"
             style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 400,
-              fontSize: 'clamp(36px, 4vw, 52px)',
-              color: 'var(--burgundy)',
-              lineHeight: 1.1,
-              letterSpacing: '-0.5px',
-              margin: 0,
+              fontSize: 'clamp(28px, 2.5vw, 36px)',
+              whiteSpace: 'nowrap',
             }}
           >
-            You know you're capable of more.
-          </h2>
-        </div>
+            Think creatively with AI in a world trying to get AI to think for you.
+          </span>
 
-        <div className="lg:w-1/2 flex items-center animate-slide-right stagger-5">
-          <p
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontWeight: 400,
-              fontSize: 'clamp(16px, 1.5vw, 18px)',
-              color: 'var(--near-black)',
-              lineHeight: 1.6,
-              margin: 0,
-            }}
+          <span
+            className="lg:hidden"
+            style={{ fontSize: 'clamp(16px, 5vw, 28px)' }}
           >
-            I work in the space between creativity, expression and advancing technology. Helping you rediscover who you are, learn to articulate it, and produce work that reflects what you're actually worth.{' '}
-            <strong style={{ fontWeight: 700 }}>See. Think. Make.</strong>
-          </p>
-        </div>
+            <span style={{ display: 'block', whiteSpace: 'nowrap' }}>
+              Think creatively with AI in a world
+            </span>
+            <span style={{ display: 'block', whiteSpace: 'nowrap' }}>
+              trying to get AI to think for you.
+            </span>
+          </span>
+        </h2>
       </div>
     </section>
   );
