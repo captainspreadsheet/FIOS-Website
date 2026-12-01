@@ -1,8 +1,6 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata: Metadata = {
-  title: 'Fluent',
-};
+export const metadata = pageMetadata('/fluent');
 
 export default function FluentLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

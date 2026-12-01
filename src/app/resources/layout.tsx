@@ -1,9 +1,6 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata: Metadata = {
-  title: 'Resources - Figure It Out with Fia',
-  description: 'Tools, guides, and frameworks for working creatively with AI.',
-};
+export const metadata = pageMetadata('/resources');
 
 export default function ResourcesLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

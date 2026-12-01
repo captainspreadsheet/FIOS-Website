@@ -1,9 +1,6 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata: Metadata = {
-  title: 'Contact - Figure It Out with Fia',
-  description: 'Get in touch to discuss your project.',
-};
+export const metadata = pageMetadata('/contact');
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

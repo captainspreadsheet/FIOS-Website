@@ -1,9 +1,6 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata: Metadata = {
-  title: 'Services - Figure It Out with Fia',
-  description: 'Creative direction, AI production, and brand strategy for founders and creators.',
-};
+export const metadata = pageMetadata('/services');
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

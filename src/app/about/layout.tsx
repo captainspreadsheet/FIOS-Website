@@ -1,9 +1,6 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata: Metadata = {
-  title: 'About - Figure It Out with Fia',
-  description: 'The person behind Figure It Out with Fia. Creative director based in Cornwall.',
-};
+export const metadata = pageMetadata('/about');
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
