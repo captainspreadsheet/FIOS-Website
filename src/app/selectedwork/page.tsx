@@ -215,7 +215,7 @@ export default function SelectedWorkPage() {
             <h2 style={projectTitle}>Clinicare - Cinematic UGC</h2>
 
             <p style={projectDesc}>
-              UGC works because it's real. The format signals authenticity - a real person,
+              UGC works because it&apos;s real. The format signals authenticity - a real person,
               a real routine, a genuine recommendation. Most AI content loses that the moment
               it prioritises aesthetics over reality.
             </p>

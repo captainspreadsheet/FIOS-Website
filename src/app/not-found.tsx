@@ -67,8 +67,8 @@ export default function NotFound() {
         <span style={kickerStyle}>Figure It Out With Fia</span>
         <h1 style={headingStyle}>404</h1>
         <p style={bodyStyle}>
-          This page doesn't exist. Either the link is broken or it never did.
-          Either way - ordinary isn't in your vocabulary, so let's get you somewhere useful.
+          This page doesn&apos;t exist. Either the link is broken or it never did.
+          Either way - ordinary isn&apos;t in your vocabulary, so let&apos;s get you somewhere useful.
         </p>
         <Link href="/" style={ctaStyle}>
           Back to Home

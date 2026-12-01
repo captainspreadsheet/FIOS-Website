@@ -95,7 +95,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-tagline" style={taglineStyle}>
-          ordinary isn't in your vocabulary.
+          ordinary isn&apos;t in your vocabulary.
         </p>
       </div>
     </section>
