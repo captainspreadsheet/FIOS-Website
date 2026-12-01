@@ -1,48 +1,57 @@
-import { NextResponse } from 'next/server';
+import { contactLimits, inquiryOptions } from '@/lib/contact-form';
+import { createContact, isBotSubmission, readSubmission, submissionResult, validEmail } from './contact-server';
+
+type Inquiry = typeof inquiryOptions[number];
+
+const websiteTag = 'website';
+// All three enquiry choices currently use the same CRM tag.
+const inquiryTags: Record<Inquiry, string> = {
+  'Done-for-you': websiteTag,
+  'Done-with-you': websiteTag,
+  Other: websiteTag,
+};
+
+function isInquiry(value: unknown): value is Inquiry {
+  return inquiryOptions.some((option) => option === value);
+}
+
+function validName(value: unknown, limit: number) {
+  if (typeof value !== 'string' || value.length > limit || /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(value)) {
+    return null;
+  }
+
+  const name = value.trim();
+  return /[\p{L}\p{N}]/u.test(name) ? name : null;
+}
 
 export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-    const { firstName, lastName, email, inquiryType, message, tags, source } = body;
+  const body = await readSubmission(req);
+  if (body instanceof Response) return body;
+  if (isBotSubmission(body)) return submissionResult();
 
-    const response = await fetch('https://services.leadconnectorhq.com/contacts/', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${process.env.GHL_API_KEY}`,
-        'Content-Type': 'application/json',
-        'Version': '2021-07-28',
-      },
-      body: JSON.stringify({
-        ...(firstName && { firstName }),
-        ...(lastName && { lastName }),
-        email,
-        source: source || 'website',
-        locationId: 'LiCOJ5bHoCWvmpLk4J5X',
-        tags: tags || ['website'],
-        ...(inquiryType || message ? {
-          customFields: [
-            ...(inquiryType ? [{
-              key: 'inquiry_type',
-              field_value: Array.isArray(inquiryType) ? inquiryType.join(', ') : inquiryType,
-            }] : []),
-            ...(message ? [{
-              key: 'message',
-              field_value: message,
-            }] : []),
-          ]
-        } : {}),
-      }),
-    });
+  const firstName = validName(body.firstName, contactLimits.firstName);
+  const lastName = validName(body.lastName, contactLimits.lastName);
+  const email = validEmail(body.email);
+  const message = body.message;
+  const selections = body.inquiryType === undefined ? [] : body.inquiryType;
 
-    if (!response.ok) {
-      const error = await response.json();
-      console.error('GHL error:', error);
-      return NextResponse.json({ success: false }, { status: 500 });
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error('Contact route error:', error);
-    return NextResponse.json({ success: false }, { status: 500 });
+  if (!firstName || !lastName || !email ||
+      typeof message !== 'string' || !message.trim() || message.length > contactLimits.message ||
+      !Array.isArray(selections) || selections.length > inquiryOptions.length ||
+      !selections.every(isInquiry)) {
+    return submissionResult(400);
   }
+
+  const enquiries = [...new Set(selections)];
+  return createContact({
+    firstName,
+    lastName,
+    email,
+    source: 'website',
+    tags: [...new Set([websiteTag, ...enquiries.map((enquiry) => inquiryTags[enquiry])])],
+    customFields: [
+      { key: 'inquiry_type', field_value: enquiries.join(', ') },
+      { key: 'message', field_value: message },
+    ],
+  });
 }

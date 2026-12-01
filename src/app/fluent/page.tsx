@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { contactLimits } from '@/lib/contact-form';
 
 const paragraphStyle: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -16,29 +17,38 @@ export default function FluentPage() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [notice, setNotice] = useState('');
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!email || loading || submitted) return;
 
+    const formNote = new FormData(event.currentTarget).get('formNote');
     setLoading(true);
+    setNotice('');
 
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email,
-        tags: ['fluent-waitlist'],
-        source: 'Fluent',
-      }),
-    });
+    try {
+      const response = await fetch('/api/contact/fluent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, formNote }),
+      });
 
-    if (response.ok) {
-      setSubmitted(true);
-      setEmail('');
+      if (response.ok) {
+        setSubmitted(true);
+        setEmail('');
+      } else if (response.status === 429) {
+        setNotice('Too many attempts. Please wait a minute and try again.');
+      } else if (response.status === 400) {
+        setNotice('Please check your email address and try again.');
+      } else {
+        setNotice('You could not join the waitlist. Please try again.');
+      }
+    } catch {
+      setNotice('You could not join the waitlist. Please try again.');
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
@@ -127,8 +137,12 @@ export default function FluentPage() {
             animation: 'heroFadeUpSmall 0.7s ease-out 0.8s both',
           }}
         >
+          <div hidden>
+            <input type="text" name="formNote" tabIndex={-1} autoComplete="off" />
+          </div>
           <input
             type="email"
+            maxLength={contactLimits.email}
             name="email"
             aria-label="Email"
             value={email}
@@ -172,6 +186,7 @@ export default function FluentPage() {
           >
             {loading ? 'Joining...' : 'Join the waitlist'}
           </button>
+          {notice && <p role="alert" style={paragraphStyle}>{notice}</p>}
         </form>
 
         <p

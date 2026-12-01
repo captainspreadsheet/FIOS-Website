@@ -1,49 +1,10 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-
-const inquiryOptions = ['Done-for-you', 'Done-with-you', 'Other'];
+import { useContactForm } from '@/hooks/useContactForm';
+import { contactLimits, inquiryOptions } from '@/lib/contact-form';
 
 export default function Contact() {
-  const [formState, setFormState] = useState<'idle' | 'success'>('idle');
-  const [errors, setErrors] = useState<Record<string, boolean>>({});
-  const [shake, setShake] = useState(false);
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const newErrors: Record<string, boolean> = {};
-
-    if (!formData.get('firstName')) newErrors.firstName = true;
-    if (!formData.get('lastName')) newErrors.lastName = true;
-    if (!formData.get('email')) newErrors.email = true;
-    if (!formData.get('message')) newErrors.message = true;
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      setShake(true);
-      setTimeout(() => setShake(false), 400);
-      return;
-    }
-
-    setErrors({});
-
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        firstName: formData.get('firstName'),
-        lastName: formData.get('lastName'),
-        email: formData.get('email'),
-        inquiryType: formData.getAll('inquiryType'),
-        message: formData.get('message'),
-      }),
-    });
-
-    if (response.ok) setFormState('success');
-  };
+  const { formState, errors, shake, notice, handleSubmit } = useContactForm();
 
   const inputStyle = (field: string): React.CSSProperties => ({
     width: '100%',
@@ -258,7 +219,10 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className={shake ? 'shake' : ''}>
-              {['firstName', 'lastName', 'email'].map((field) => (
+              <div hidden>
+                <input type="text" name="formNote" tabIndex={-1} autoComplete="off" />
+              </div>
+              {(['firstName', 'lastName', 'email'] as const).map((field) => (
                 <div key={field} style={{ marginBottom: 24 }}>
                   <label style={labelStyle}>
                     {field === 'firstName'
@@ -271,6 +235,7 @@ export default function Contact() {
                   <input
                     type={field === 'email' ? 'email' : 'text'}
                     name={field}
+                    maxLength={contactLimits[field]}
                     placeholder={
                       field === 'firstName'
                         ? 'Your first name'
@@ -328,6 +293,7 @@ export default function Contact() {
 
                 <textarea
                   name="message"
+                  maxLength={contactLimits.message}
                   placeholder="Tell me about your project..."
                   rows={4}
                   style={{ ...inputStyle('message'), resize: 'vertical', minHeight: 120 }}
@@ -361,6 +327,8 @@ export default function Contact() {
               >
                 SUBMIT
               </button>
+
+              {notice && <p role="alert" style={{ color: 'var(--muted-red)' }}>{notice}</p>}
 
               <p
                 style={{
