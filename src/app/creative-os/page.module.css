@@ -93,6 +93,10 @@
   margin-top: clamp(32px, 5vw, 56px);
 }
 
+.offer :global(.animate-on-scroll):not(:global(.visible)) {
+  transition: none;
+}
+
 .calendar {
   display: block;
   width: 100%;
