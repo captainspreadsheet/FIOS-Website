@@ -15,8 +15,7 @@ export default function CreativeOsPage() {
           <p className={styles.sessionDetails}>£150 | 60 minutes</p>
         </header>
 
-        <section className={styles.booking} aria-labelledby="creative-os-booking">
-          <h2 id="creative-os-booking">Book your Creative OS session</h2>
+        <section className={styles.booking} aria-label="Creative OS booking">
           <iframe
             src="https://api.satorifunnels.co/widget/booking/8JCcaXGqR5PhH529QSOL"
             id="8JCcaXGqR5PhH529QSOL_1779867609631"
