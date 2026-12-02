@@ -1,0 +1,119 @@
+.page {
+  background: var(--cream);
+  color: var(--near-black);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.65;
+  padding: clamp(116px, 11vw, 160px) clamp(24px, 5vw, 80px) clamp(56px, 8vw, 100px);
+}
+
+.content {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.intro {
+  margin-bottom: clamp(32px, 5vw, 56px);
+  color: var(--burgundy);
+}
+
+.kicker,
+.sessionDetails {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.intro h1,
+.tagline,
+.details h2,
+.booking h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--burgundy);
+}
+
+.intro h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(4rem, 10vw, 7.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.tagline {
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+}
+
+.sessionDetails {
+  margin-top: 24px;
+}
+
+.description {
+  max-width: 64ch;
+}
+
+.description p + p {
+  margin-top: 14px;
+}
+
+.details {
+  display: grid;
+  gap: clamp(24px, 4vw, 52px);
+  margin: clamp(32px, 6vw, 60px) 0 28px;
+  padding-top: clamp(28px, 5vw, 48px);
+  border-top: 1px solid var(--olive);
+}
+
+.details h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.details ul {
+  margin-top: 14px;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.details li + li {
+  margin-top: 6px;
+}
+
+.details li::marker {
+  color: var(--olive);
+}
+
+.booking {
+  margin-top: clamp(40px, 8vw, 80px);
+  padding-top: clamp(28px, 5vw, 48px);
+  border-top: 1px solid var(--olive);
+}
+
+.booking h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.fallback {
+  margin: 12px 0 24px;
+  font-size: 1rem;
+}
+
+.fallback a {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.calendar {
+  display: block;
+  width: 100%;
+  min-height: 900px;
+  border: 0;
+}
+
+@media (min-width: 48rem) {
+  .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

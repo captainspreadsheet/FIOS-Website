@@ -24,7 +24,7 @@ const headingStyle: React.CSSProperties = {
   color: 'var(--cream)',
   lineHeight: 0.9,
   letterSpacing: '-2px',
-  margin: '0 0 40px',
+  margin: 0,
 };
 
 const paraStyle: React.CSSProperties = {
@@ -64,23 +64,48 @@ const photoStyle: React.CSSProperties = {
   border: '1px solid rgba(212, 202, 146, 0.35)',
 };
 
+function DiscoveryCallLink({ introduction = false }: { introduction?: boolean }) {
+  return (
+    <a
+      href="https://api.satorifunnels.co/widget/booking/21R8kadGlSMjq822SjpN"
+      target="_blank"
+      rel="noopener"
+      style={introduction ? { ...ctaStyle, marginTop: 0 } : ctaStyle}
+      className={introduction ? undefined : 'motion-safe:animate-[heroFadeUpSmall_0.7s_ease-out_1.4s_both]'}
+    >
+      Book A Call
+    </a>
+  );
+}
+
 export default function AboutPage() {
   return (
     <div style={pageStyle}>
       <div
-        className="flex flex-col-reverse lg:flex-row items-center"
-        style={{ maxWidth: 1440, margin: '0 auto', width: '100%', gap: 'clamp(40px, 6vw, 80px)' }}
+        className="grid gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-x-[clamp(40px,6vw,80px)]"
+        style={{ maxWidth: 1440, margin: '0 auto', width: '100%' }}
       >
-        {/* Text column */}
-        <div style={{ flex: 1 }}>
+        <div>
           <p style={{ ...kickerStyle, animation: 'heroFadeIn 0.8s ease-out 0.1s both' }}>
             The person behind it
           </p>
 
-          <h1 style={{ ...headingStyle, animation: 'heroFadeUp 1s ease-out 0.3s both' }}>
-            Hi,<br />I&apos;m Fia.
-          </h1>
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-6 motion-safe:animate-[heroFadeUp_1s_ease-out_0.3s_both]">
+            <h1 style={headingStyle}>
+              Hi,<br />I&apos;m Fia.
+            </h1>
+            <DiscoveryCallLink introduction />
+          </div>
+        </div>
 
+        <div
+          className="w-full self-center lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          style={{ animation: 'heroFadeIn 1s ease-out 0.5s both', maxWidth: 420 }}
+        >
+          <img src="/images/aboutme.webp" alt="Fia Houston-Hamilton" style={photoStyle} />
+        </div>
+
+        <div>
           <p style={{ ...paraStyle, animation: 'heroFadeUpSmall 0.7s ease-out 0.6s both' }}>
             I trained in performing arts. Dance and theatre. The kind of training where you&apos;re in a studio at 8am and you don&apos;t question it because this is what you signed up for.
           </p>
@@ -113,22 +138,7 @@ export default function AboutPage() {
             I&apos;d rather teach you to think than give you a prompt. If that sounds like how you want to work, we should talk.
           </p>
 
-          <a
-            href="https://api.satorifunnels.co/widget/booking/21R8kadGlSMjq822SjpN"
-            target="_blank"
-            rel="noopener"
-            style={{ ...ctaStyle, animation: 'heroFadeUpSmall 0.7s ease-out 1.4s both' }}
-          >
-            Book A Call
-          </a>
-        </div>
-
-        {/* Photo column */}
-        <div
-          className="w-full lg:w-auto lg:flex-shrink-0"
-          style={{ animation: 'heroFadeIn 1s ease-out 0.5s both', maxWidth: 420 }}
-        >
-          <img src="/images/aboutme.webp" alt="Fia Houston-Hamilton" style={photoStyle} />
+          <DiscoveryCallLink />
         </div>
       </div>
     </div>
