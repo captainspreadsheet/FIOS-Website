@@ -48,6 +48,17 @@ export const routeRegistry = {
     title: 'Creative Direction and Strategy Services | Figure It Out with Fia',
     description: 'Explore creative direction, brand audits, done-for-you production and Creative OS strategy sessions with Fia Houston-Hamilton.',
   },
+  '/creative-os': {
+    indexing: 'index',
+    title: 'Creative OS | AI Strategy Session with Fia Houston-Hamilton',
+    description: 'Book a £150, 60-minute AI strategy and implementation session with Fia Houston-Hamilton. Work through a creative or business challenge and get a written action plan.',
+    image: {
+      url: '/images/creative-os-social.jpg',
+      width: 1200,
+      height: 675,
+      alt: 'Creative OS. Dream bigger. We’ll figure out the how. 60 minutes, £150.',
+    },
+  },
   '/read': {
     indexing: 'index',
     title: 'The Archive | Figure It Out with Fia',
