@@ -1,4 +1,5 @@
 import { pageMetadata } from '@/lib/site-metadata';
+import WorkAreas from './WorkAreas';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata('/creative-os');
@@ -33,16 +34,7 @@ export default function CreativeOsPage() {
           </div>
 
           <div className={styles.details}>
-            <section>
-              <h2>What we can work on:</h2>
-              <ul>
-                <li>AI-powered creative production and content workflows</li>
-                <li>Building websites, apps and digital products</li>
-                <li>Developing new services and business offerings</li>
-                <li>Custom AI tools, systems and automations</li>
-                <li>Removing bottlenecks and improving existing workflows</li>
-              </ul>
-            </section>
+            <WorkAreas />
             <section>
               <h2>What&apos;s included:</h2>
               <ul>
