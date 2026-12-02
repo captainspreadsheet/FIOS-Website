@@ -4,16 +4,16 @@
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.65;
-  padding: clamp(116px, 11vw, 160px) clamp(24px, 5vw, 80px) clamp(56px, 8vw, 100px);
+  padding: clamp(100px, 9vw, 136px) clamp(24px, 5vw, 80px) clamp(56px, 8vw, 100px);
 }
 
 .content {
-  max-width: 960px;
+  display: grid;
+  max-width: 740px;
   margin-inline: auto;
 }
 
 .intro {
-  margin-bottom: clamp(32px, 5vw, 56px);
   color: var(--burgundy);
 }
 
@@ -37,7 +37,7 @@
 
 .intro h1 {
   margin: 14px 0 8px;
-  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-size: clamp(3.5rem, 10vw, 6.5rem);
   font-weight: 400;
   letter-spacing: -0.04em;
 }
@@ -85,24 +85,18 @@
 }
 
 .booking {
-  margin-top: clamp(40px, 8vw, 80px);
-  padding-top: clamp(28px, 5vw, 48px);
+  margin-top: 28px;
+  padding-top: 24px;
   border-top: 1px solid var(--olive);
 }
 
 .booking h2 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin-bottom: 16px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.fallback {
-  margin: 12px 0 24px;
-  font-size: 1rem;
-}
-
-.fallback a {
-  color: var(--burgundy);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.offer {
+  margin-top: clamp(32px, 5vw, 56px);
 }
 
 .calendar {
@@ -112,8 +106,49 @@
   border: 0;
 }
 
-@media (min-width: 48rem) {
-  .details {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 60rem) {
+  .content {
+    max-width: 1280px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr;
+    gap: 32px clamp(40px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .intro h1 {
+    font-size: clamp(4.5rem, 7.3vw, 6.5rem);
+  }
+
+  .tagline {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+  }
+
+  .booking {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .offer {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: intro-reveal 620ms cubic-bezier(0.2, 0.65, 0.35, 1) both;
+  }
+}
+
+@keyframes intro-reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
