@@ -37,7 +37,7 @@
 
 .intro h1 {
   margin: 14px 0 8px;
-  font-size: clamp(4rem, 10vw, 7.5rem);
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
   font-weight: 400;
   letter-spacing: -0.04em;
 }
