@@ -100,7 +100,7 @@
 .calendar {
   display: block;
   width: 100%;
-  min-height: 900px;
+  height: 900px;
   border: 0;
 }
 
@@ -122,8 +122,11 @@
   }
 
   .booking {
+    --booking-sticky-top: 80px;
     position: sticky;
-    top: min(88px, calc(100dvh - var(--booking-height, 900px) - 24px));
+    top: var(--booking-sticky-top);
+    max-height: calc(100dvh - var(--booking-sticky-top) - 16px);
+    overflow-y: auto;
     grid-column: 2;
     grid-row: 1 / span 2;
     margin: 0;

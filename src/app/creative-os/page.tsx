@@ -1,5 +1,4 @@
 import { pageMetadata } from '@/lib/site-metadata';
-import BookingCalendar from './BookingCalendar';
 import OfferContent from './OfferContent';
 import styles from './page.module.css';
 
@@ -15,8 +14,6 @@ export default function CreativeOsPage() {
           <p className={styles.tagline}>Dream bigger. We&apos;ll figure out the how.</p>
           <p className={styles.sessionDetails}>£150 | 60 minutes</p>
         </header>
-
-        <BookingCalendar />
 
         <OfferContent>
           <div className={styles.description}>
@@ -50,6 +47,17 @@ export default function CreativeOsPage() {
 
           <p className={styles.description} data-scroll-reveal="">From there, you can implement the plan yourself or work with me to bring it to life.</p>
         </OfferContent>
+
+        <section className={styles.booking} aria-label="Creative OS booking">
+          {/* Skip the provider's initial hide while leaving its iframe resizer active. */}
+          <iframe
+            src="https://api.satorifunnels.co/widget/booking/8JCcaXGqR5PhH529QSOL"
+            id="8JCcaXGqR5PhH529QSOL_1779867609631"
+            data-initial-iframe-hidden="true"
+            title="Creative OS Strategy Session booking calendar"
+            className={styles.calendar}
+          />
+        </section>
       </div>
     </div>
   );
